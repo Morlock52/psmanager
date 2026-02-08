@@ -1,0 +1,11 @@
+import { db } from "@/db";
+import { conversations } from "@/db/schema";
+import { desc } from "drizzle-orm";
+
+export async function GET() {
+  const result = await db
+    .select()
+    .from(conversations)
+    .orderBy(desc(conversations.updatedAt));
+  return Response.json(result);
+}
